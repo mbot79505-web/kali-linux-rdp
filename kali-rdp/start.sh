@@ -23,8 +23,8 @@ fi
 mkdir -p /var/log/supervisor /tmp/.X11-unix
 chmod 1777 /tmp/.X11-unix
 
-# Generate nginx config from template
-envsubst '${PORT}' < /etc/nginx/nginx.conf.template > /etc/nginx/nginx.conf
+# Generate nginx config from template (sed - no envsubst needed)
+sed "s/\${PORT}/$PORT/g" /etc/nginx/nginx.conf.template > /etc/nginx/nginx.conf
 
 # Start all services via supervisor
 exec /usr/bin/supervisord -c /etc/supervisor/conf.d/kali.conf
